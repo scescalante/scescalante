@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sergio Escalante Vinuesa — Strategy Consultant</title>
+<meta name="description" content="Sergio Escalante Vinuesa — Strategy Consultant specializing in Energy & Utilities. 4+ years driving strategic transformation and value creation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #0a0f1a;
+  --navy-light: #111827;
+  --navy-card: #151d2e;
+  --blue: #00b4d8;
+  --teal: #00f5d4;
+  --purple: #7c3aed;
+  --white: #f0f4f8;
+  --grey: #94a3b8;
+  --gradient: linear-gradient(135deg, #00b4d8, #00f5d4);
+  --gradient-purple: linear-gradient(135deg, #7c3aed, #00b4d8);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; }
+
+a { color: var(--blue); text-decoration: none; transition: color 0.3s; }
+a:hover { color: var(--teal); }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+/* ============ NAV ============ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 16px 0;
+  background: rgba(10, 15, 26, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 180, 216, 0.1);
+  transition: all 0.3s;
+}
+nav .container { display: flex; justify-content: space-between; align-items: center; }
+.nav-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700; font-size: 1.2rem;
+  background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  color: var(--grey); font-size: 0.9rem; font-weight: 500;
+  transition: color 0.3s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--gradient); transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+.hamburger span { width: 24px; height: 2px; background: var(--white); transition: 0.3s; }
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden; text-align: center; padding: 80px 24px 40px;
+}
+.hero::before {
+  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(0, 180, 216, 0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 60%, rgba(0, 245, 212, 0.06) 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 30%, rgba(124, 58, 237, 0.05) 0%, transparent 50%);
+  animation: heroGlow 12s ease-in-out infinite alternate;
+}
+@keyframes heroGlow {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-3%, 2%) scale(1.05); }
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-block; padding: 8px 20px; border-radius: 50px;
+  background: rgba(0, 180, 216, 0.1); border: 1px solid rgba(0, 180, 216, 0.25);
+  font-size: 0.85rem; color: var(--blue); font-weight: 500;
+  margin-bottom: 28px; letter-spacing: 1px; text-transform: uppercase;
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 700;
+  line-height: 1.1; margin-bottom: 12px;
+}
+.hero h1 .gradient-text {
+  background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-roles {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: var(--grey);
+  margin-bottom: 40px; height: 2em;
+}
+.hero-roles .typing-text { color: var(--teal); font-weight: 500; }
+.hero-roles .cursor {
+  display: inline-block; width: 2px; height: 1.2em; background: var(--teal);
+  vertical-align: middle; margin-left: 2px;
+  animation: blink 0.8s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 8px; font-weight: 600;
+  font-size: 0.95rem; cursor: pointer; transition: all 0.3s; border: none;
+}
+.btn-primary {
+  background: var(--gradient); color: var(--navy);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0, 180, 216, 0.3); color: var(--navy); }
+.btn-outline {
+  background: transparent; color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.2);
+}
+.btn-outline:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+
+.scroll-indicator {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  animation: bounce 2s ease-in-out infinite;
+}
+.scroll-indicator svg { width: 24px; height: 24px; stroke: var(--grey); }
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* ============ SECTION STYLES ============ */
+section { padding: 100px 0; }
+.section-label {
+  display: inline-block; font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--blue);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700;
+  margin-bottom: 20px;
+}
+.section-subtitle { color: var(--grey); font-size: 1.05rem; max-width: 600px; margin-bottom: 50px; }
+
+/* ============ ABOUT ============ */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.about-text p { color: var(--grey); font-size: 1rem; margin-bottom: 16px; line-height: 1.8; }
+.about-text p strong { color: var(--white); }
+
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.stat-card {
+  background: var(--navy-card); border-radius: 12px; padding: 28px;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: transform 0.3s, border-color 0.3s;
+}
+.stat-card:hover { transform: translateY(-4px); border-color: rgba(0, 180, 216, 0.2); }
+.stat-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.5rem; font-weight: 700;
+  background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1.2;
+}
+.stat-label { color: var(--grey); font-size: 0.85rem; margin-top: 4px; }
+
+.personal-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+.tag {
+  padding: 6px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 500;
+  background: rgba(0, 180, 216, 0.08); border: 1px solid rgba(0, 180, 216, 0.15);
+  color: var(--blue);
+}
+
+/* ============ EXPERIENCE ============ */
+.timeline { position: relative; padding-left: 40px; }
+.timeline::before {
+  content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(180deg, var(--blue), var(--teal), var(--purple));
+}
+.timeline-item { position: relative; margin-bottom: 40px; }
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-dot {
+  position: absolute; left: -34px; top: 24px; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--navy);
+  border: 2px solid var(--blue); z-index: 1;
+}
+.timeline-item:nth-child(2) .timeline-dot { border-color: var(--teal); }
+.timeline-item:nth-child(3) .timeline-dot { border-color: var(--purple); }
+
+.exp-card {
+  background: var(--navy-card); border-radius: 12px; padding: 32px;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: all 0.3s;
+}
+.exp-card:hover { border-color: rgba(0, 180, 216, 0.2); transform: translateX(4px); }
+.exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.exp-company { font-size: 1.2rem; font-weight: 700; color: var(--white); }
+.exp-date {
+  font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 50px;
+  background: rgba(0, 180, 216, 0.1); color: var(--blue);
+}
+.exp-role { font-size: 0.95rem; color: var(--teal); font-weight: 500; margin-bottom: 12px; }
+.exp-desc { color: var(--grey); font-size: 0.9rem; line-height: 1.7; margin-bottom: 16px; }
+.exp-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.exp-tag {
+  padding: 4px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 500;
+  background: rgba(255,255,255,0.04); color: var(--grey); border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ============ EDUCATION ============ */
+.edu-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.edu-card {
+  background: var(--navy-card); border-radius: 12px; padding: 28px;
+  border: 1px solid rgba(255,255,255,0.06); position: relative; overflow: hidden;
+  transition: all 0.3s;
+}
+.edu-card:hover { border-color: rgba(0, 180, 216, 0.2); transform: translateY(-4px); }
+.edu-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--gradient);
+}
+.edu-card:nth-child(2)::before { background: var(--gradient-purple); }
+.edu-card:nth-child(3)::before { background: linear-gradient(135deg, #00f5d4, #00b4d8); }
+.edu-degree { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+.edu-school { color: var(--blue); font-size: 0.85rem; font-weight: 500; margin-bottom: 8px; }
+.edu-period { color: var(--grey); font-size: 0.8rem; }
+
+.intl-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 30px; padding: 12px 20px; border-radius: 8px;
+  background: rgba(124, 58, 237, 0.08); border: 1px solid rgba(124, 58, 237, 0.15);
+  color: #a78bfa; font-size: 0.9rem;
+}
+
+/* ============ SKILLS ============ */
+.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+.skill-category h3 { font-size: 1.1rem; margin-bottom: 20px; color: var(--white); }
+.skill-bars { display: flex; flex-direction: column; gap: 16px; }
+.skill-item label { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--grey); margin-bottom: 6px; }
+.skill-bar {
+  height: 6px; border-radius: 3px; background: rgba(255,255,255,0.06); overflow: hidden;
+}
+.skill-fill {
+  height: 100%; border-radius: 3px; background: var(--gradient);
+  width: 0; transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.skill-fill.purple { background: var(--gradient-purple); }
+
+.lang-pills { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.lang-pill {
+  padding: 10px 20px; border-radius: 8px; font-size: 0.9rem;
+  background: var(--navy-card); border: 1px solid rgba(255,255,255,0.06);
+}
+.lang-pill .lang-level {
+  font-size: 0.75rem; color: var(--teal); font-weight: 600;
+  display: block; margin-top: 2px;
+}
+
+/* ============ CONTACT ============ */
+.contact-section {
+  text-align: center; padding: 100px 0 80px;
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
+}
+.contact-section .section-subtitle { margin-left: auto; margin-right: auto; }
+.contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.contact-card {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 24px; border-radius: 10px;
+  background: var(--navy-card); border: 1px solid rgba(255,255,255,0.06);
+  transition: all 0.3s; color: var(--white); font-size: 0.9rem;
+}
+.contact-card:hover { border-color: var(--blue); transform: translateY(-3px); color: var(--white); }
+.contact-card svg { width: 20px; height: 20px; stroke: var(--blue); flex-shrink: 0; }
+
+/* ============ FOOTER ============ */
+footer {
+  padding: 24px 0; text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  font-size: 0.8rem; color: var(--grey);
+}
+
+/* ============ ANIMATIONS ============ */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.active { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(10, 15, 26, 0.97); padding: 20px 24px;
+    border-bottom: 1px solid rgba(0, 180, 216, 0.1);
+  }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .skills-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero h1 { font-size: 2.4rem; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-card { padding: 20px; }
+  .stat-number { font-size: 2rem; }
+  .timeline { padding-left: 30px; }
+  .timeline::before { left: 8px; }
+  .timeline-dot { left: -28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <a href="#" class="nav-logo">S.E.V.</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Open to new opportunities</div>
+    <h1>
+      Sergio<br>
+      <span class="gradient-text">Escalante Vinuesa</span>
+    </h1>
+    <div class="hero-roles">
+      <span class="typing-text" id="typingText"></span><span class="cursor"></span>
+    </div>
+    <div class="hero-btns">
+      <a href="mailto:sergio.escalante.vinuesa@gmail.com" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Get in Touch
+      </a>
+      <a href="https://www.linkedin.com/in/sergioescalantevinuesa/" target="_blank" class="btn btn-outline">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M19 12l-7 7-7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="section-label">About Me</span>
+        <h2 class="section-title">Strategy meets<br>energy transition.</h2>
+        <p>
+          I'm a <strong>Strategy Consultant</strong> with 4+ years of experience driving transformation in the <strong>Energy & Utilities</strong> sector. I thrive at the intersection of complex data, strategic thinking, and real-world impact.
+        </p>
+        <p>
+          From co-founding a solar energy startup to advising Tier-1 utilities on operating model design and growth strategy, I bring an <strong>entrepreneurial mindset</strong> to every engagement. I translate complex operational and financial data into actionable insights that move the needle for executive teams.
+        </p>
+        <p>
+          Outside of work, you'll find me on the rugby pitch (first regional division), in the swimming pool, or exploring my next venture idea.
+        </p>
+        <div class="personal-tags">
+          <span class="tag">Rugby Player</span>
+          <span class="tag">Swimmer</span>
+          <span class="tag">Entrepreneur</span>
+          <span class="tag">Madrid, Spain</span>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card reveal reveal-delay-1">
+          <div class="stat-number" data-target="4">0</div>
+          <div class="stat-label">Years in consulting</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-2">
+          <div class="stat-number" data-target="3">0</div>
+          <div class="stat-label">Degrees from ICADE</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-3">
+          <div class="stat-number" data-target="1">0</div>
+          <div class="stat-label">Startup co-founded</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-1">
+          <div class="stat-number" data-target="3">0</div>
+          <div class="stat-label">Languages spoken</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: var(--navy-light);">
+  <div class="container">
+    <span class="section-label reveal">Experience</span>
+    <h2 class="section-title reveal">Where I've made an impact.</h2>
+    <p class="section-subtitle reveal">A track record of strategic transformation, analytical depth, and hands-on value creation.</p>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-company">Inetum Consulting</span>
+            <span class="exp-date">2024 — Present</span>
+          </div>
+          <div class="exp-role">Senior Consultant — Energy & Utilities</div>
+          <div class="exp-desc">
+            Supporting strategic transformation and value creation initiatives for Tier-1 Energy & Utilities clients. Contributing to operating model design, performance improvement, and growth strategy projects. Developing financial models and business cases to support investment decisions, efficiency programs, and transformation roadmaps.
+          </div>
+          <div class="exp-tags">
+            <span class="exp-tag">Strategic Transformation</span>
+            <span class="exp-tag">Financial Modelling</span>
+            <span class="exp-tag">PMO</span>
+            <span class="exp-tag">Stakeholder Mgmt</span>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-company">Enertis Applus+</span>
+            <span class="exp-date">Jan — Sep 2024</span>
+          </div>
+          <div class="exp-role">Innovation + Development (I+D) — Renewable Energy</div>
+          <div class="exp-desc">
+            Supported technical and economic analysis of renewable energy and hydrogen integration projects. Built analytical models to evaluate operational performance, cost structures, and integration scenarios across hybrid energy assets.
+          </div>
+          <div class="exp-tags">
+            <span class="exp-tag">Renewables</span>
+            <span class="exp-tag">Hydrogen</span>
+            <span class="exp-tag">Feasibility Analysis</span>
+            <span class="exp-tag">Data Modelling</span>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-company">Energify Solar</span>
+            <span class="exp-date">2022 — 2024</span>
+          </div>
+          <div class="exp-role">Co-Founder — Photovoltaic Startup</div>
+          <div class="exp-desc">
+            Co-founded and scaled a renewable energy venture focused on photovoltaic project development. Led business planning, financial analysis, project execution, supplier coordination, and client engagement across the full project lifecycle.
+          </div>
+          <div class="exp-tags">
+            <span class="exp-tag">Entrepreneurship</span>
+            <span class="exp-tag">Solar PV</span>
+            <span class="exp-tag">Business Planning</span>
+            <span class="exp-tag">Project Execution</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <span class="section-label reveal">Education</span>
+    <h2 class="section-title reveal">Triple degree from one of<br>Spain's top universities.</h2>
+    <p class="section-subtitle reveal">A rigorous academic foundation combining engineering excellence with business acumen.</p>
+    <div class="edu-cards">
+      <div class="edu-card reveal reveal-delay-1">
+        <div class="edu-degree">MSc Industrial Engineering</div>
+        <div class="edu-school">Universidad Pontificia Comillas (ICAI-ICADE)</div>
+        <div class="edu-period">2022 — 2025 &middot; GPA 7.28</div>
+      </div>
+      <div class="edu-card reveal reveal-delay-2">
+        <div class="edu-degree">BSc Industrial Engineering</div>
+        <div class="edu-school">Universidad Pontificia Comillas (ICAI-ICADE)</div>
+        <div class="edu-period">2016 — 2021 &middot; GPA 6.10</div>
+      </div>
+      <div class="edu-card reveal reveal-delay-3">
+        <div class="edu-degree">BSc Business Administration</div>
+        <div class="edu-school">Universidad Pontificia Comillas (ICAI-ICADE)</div>
+        <div class="edu-period">2016 — 2021 &middot; GPA 6.80</div>
+      </div>
+    </div>
+    <div class="intl-badge reveal">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+      International experience: Venezuela, Egypt, Czech Republic
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--navy-light);">
+  <div class="container">
+    <span class="section-label reveal">Skills & Tools</span>
+    <h2 class="section-title reveal">What I bring to the table.</h2>
+    <p class="section-subtitle reveal">A blend of analytical firepower and strategic thinking.</p>
+    <div class="skills-grid">
+      <div class="skill-category reveal">
+        <h3>Technical & Analytical</h3>
+        <div class="skill-bars">
+          <div class="skill-item">
+            <label><span>Financial Modelling</span><span>Expert</span></label>
+            <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+          </div>
+          <div class="skill-item">
+            <label><span>Excel (Advanced)</span><span>Expert</span></label>
+            <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+          </div>
+          <div class="skill-item">
+            <label><span>Data Analysis</span><span>Advanced</span></label>
+            <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+          </div>
+          <div class="skill-item">
+            <label><span>Python</span><span>Intermediate</span></label>
+            <div class="skill-bar"><div class="skill-fill purple" data-width="70"></div></div>
+          </div>
+          <div class="skill-item">
+            <label><span>Power BI</span><span>Intermediate</span></label>
+            <div class="skill-bar"><div class="skill-fill purple" data-width="72"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-2">
+        <h3>Consulting & Strategy</h3>
+        <div class="skill-bars">
+          <div class="skill-item">
+            <label><span>Strategic Transformation</span><span>Advanced</span></label>
+            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+          </div>
+          <div class="skill-item">
+            <label><span>Stakeholder Management</span><span>Advanced</span></label>
+            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+          </div>
+          <div class="skill-item">
+            <label><span>PMO Governance</span><span>Advanced</span></label>
+            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+          </div>
+          <div class="skill-item">
+            <label><span>Process Mapping</span><span>Advanced</span></label>
+            <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+          </div>
+        </div>
+        <h3 style="margin-top: 30px;">Languages</h3>
+        <div class="lang-pills">
+          <div class="lang-pill">Spanish <span class="lang-level">Native</span></div>
+          <div class="lang-pill">English <span class="lang-level">Native</span></div>
+          <div class="lang-pill">French <span class="lang-level">B1</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <span class="section-label reveal">Contact</span>
+    <h2 class="section-title reveal">Let's connect.</h2>
+    <p class="section-subtitle reveal" style="margin-left:auto;margin-right:auto;">Interested in discussing strategy, energy, or just want to say hello? I'd love to hear from you.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:sergio.escalante.vinuesa@gmail.com" class="contact-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        sergio.escalante.vinuesa@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/sergioescalantevinuesa/" target="_blank" class="contact-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z" stroke="currentColor"/><rect x="2" y="9" width="4" height="12" stroke="currentColor"/><circle cx="4" cy="4" r="2" stroke="currentColor"/></svg>
+        LinkedIn Profile
+      </a>
+      <a href="tel:+34638375289" class="contact-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="currentColor"/></svg>
+        +34 638 375 289
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">&copy; 2026 Sergio Escalante Vinuesa. Built with purpose.</div>
+</footer>
+
+<script>
+// Typing effect
+const roles = ["Strategy Consultant", "Energy & Renewables", "Entrepreneur", "Industrial Engineer", "Data-Driven Problem Solver"];
+let roleIdx = 0, charIdx = 0, deleting = false;
+const typingEl = document.getElementById('typingText');
+
+function type() {
+  const current = roles[roleIdx];
+  if (!deleting) {
+    typingEl.textContent = current.substring(0, charIdx + 1);
+    charIdx++;
+    if (charIdx === current.length) { deleting = true; setTimeout(type, 2000); return; }
+    setTimeout(type, 80);
+  } else {
+    typingEl.textContent = current.substring(0, charIdx - 1);
+    charIdx--;
+    if (charIdx === 0) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; setTimeout(type, 400); return; }
+    setTimeout(type, 40);
+  }
+}
+type();
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Counter animation
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.getAttribute('data-target'));
+      let count = 0;
+      const inc = () => {
+        if (count < target) { count++; el.textContent = count + '+'; setTimeout(inc, 120); }
+      };
+      inc();
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-number').forEach(el => counterObserver.observe(el));
+
+// Skill bars animation
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.width = entry.target.getAttribute('data-width') + '%';
+      skillObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.skill-fill').forEach(el => skillObserver.observe(el));
+
+// Hamburger menu
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+// Close menu on link click
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+</script>
+</body>
+</html>
